@@ -22,6 +22,10 @@ let cfg = config.services.lagarto-gay; in
 
 			virtualHosts."leksu.sh" = {
 				root = "${front}";
+
+				locations."/navidrome/" = {
+					proxyPass = "http://localhost:4533/";
+				};
 			};
 		};
 	};
