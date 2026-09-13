@@ -24,7 +24,7 @@ let cfg = config.services.lagarto-gay; in
 				root = "${front}";
 
 				locations."/navidrome/" = {
-					proxyPass = "http://localhost:4533/";
+					proxyPass = "http://localhost:4533/app/";
 				};
 			};
 		};
