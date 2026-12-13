@@ -9,9 +9,10 @@ let cfg = config.services.lagarto-gay; in
       certs = {
         "${cfg.domain}" = {
           group = config.services.nginx.group;
-          extraDomainNames = [
-            # ...
-          ];
+          extraDomainNames = []
+          ++ (if cfg.git-forge.enable && cfg.git-forge.useSubdomain then [ cfg.git-forge.subdomain ] else [])
+          ++ (if cfg.jellyfin.enable && cfg.jellyfin.useSubdomain then [ cfg.jellyfin.subdomain ] else [])
+          ++ (if cfg.navidrome.enable && cfg.navidrome.useSubdomain then [ cfg.navidrome.subdomain ] else []);
         };
 
         # File permissions
@@ -29,7 +30,6 @@ let cfg = config.services.lagarto-gay; in
 
       # HTTP challenge
       defaults.webroot = "/var/lib/acme/acme-challenge/";
-      certs."${cfg.domain}".group = config.services.nginx.group;
     };
 
     networking.firewall.allowedTCPPorts = if (cfg.enable && cfg.enableSSL) then [ 80 443 ] else [ 80 ];
