@@ -1,0 +1,48 @@
+{ lib, pkgs, config, ... }:
+let cfg = config.services.lagarto-gay; in
+{
+  config = {
+    security.acme = lib.mkIf (cfg.enable && cfg.enableSSL) {
+      acceptTerms = true;
+      defaults.email = cfg.acme.email;
+      defaults.server = lib.mkIf cfg.useStagingServer "https://acme-staging-v02.api.letsencrypt.org/directory";
+      certs = {
+        "${cfg.domain}" = {
+          group = config.services.nginx.group;
+          extraDomainNames = [
+            # ...
+          ];
+        };
+
+        # File permissions
+        postRun = ''
+          ${pkgs.acl}/bin/setfacl -m g:server:rx /var/lib/acme/${cfg.domain}
+          ${pkgs.acl}/bin/setfacl -m g:server:r /var/lib/acme/${cfg.domain}/*.pem
+        '';
+
+        # Reload services after renewal
+        reloadServices = [ "nginx" ]
+          ++ (if cfg.navidrome.enable then [ "navidrome" ] else [])
+          ++ (if cfg.git-forge.enable then [ "forgejo" ] else [])
+          ++ (if cfg.jellyfin.enable then [ "jellyfin" ] else []);
+      };
+
+      # HTTP challenge
+      defaults.webroot = "/var/lib/acme/acme-challenge/";
+      certs."${cfg.domain}".group = config.services.nginx.group;
+
+      networking.firewall.allowedTCPPorts = [ 80 443 ];
+    };
+
+    services.nginx = lib.mkIf (cfg.enable && cfg.enableSSL) {
+      enable = true;
+      virtualHosts."${cfg.domain}" = {
+        forceSSL = true;
+        enableACME = true;
+
+        useACMEHost = cfg.domain;
+        locations."./well-known/".root = "/var/lib/acme/acme-challenge/";
+      };
+    };
+  };
+}
