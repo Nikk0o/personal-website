@@ -106,10 +106,10 @@ in
 
   config = {
     services.lagarto-gay = {
-      git-forge  = mkIfIsEnabled "git-forge";
-      http-serv  = mkIfIsEnabled "http-server";
-      jellyfin   = mkIfIsEnabled "jellyfin";
-      navidromea = mkIfIsEnabled "navidrome";
+      git-forge   = mkIfIsEnabled "git-forge";
+      http-server = mkIfIsEnabled "http-server";
+      jellyfin    = mkIfIsEnabled "jellyfin";
+      navidromea  = mkIfIsEnabled "navidrome";
     };
 
     services.nginx = lib.mkIf cfg.enable {
