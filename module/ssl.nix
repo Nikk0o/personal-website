@@ -13,19 +13,19 @@ let cfg = config.services.lagarto-gay; in
           ++ (if cfg.git-forge.enable && cfg.git-forge.useSubdomain then [ cfg.git-forge.subdomain ] else [])
           ++ (if cfg.jellyfin.enable && cfg.jellyfin.useSubdomain then [ cfg.jellyfin.subdomain ] else [])
           ++ (if cfg.navidrome.enable && cfg.navidrome.useSubdomain then [ cfg.navidrome.subdomain ] else []);
+        
+          # File permissions
+          postRun = ''
+            ${pkgs.acl}/bin/setfacl -m g:server:rx /var/lib/acme/${cfg.domain}
+            ${pkgs.acl}/bin/setfacl -m g:server:r /var/lib/acme/${cfg.domain}/*.pem
+          '';
+
+          # Reload services after renewal
+          reloadServices = [ "nginx" ]
+            ++ (if cfg.navidrome.enable then [ "navidrome" ] else [])
+            ++ (if cfg.git-forge.enable then [ "forgejo" ] else [])
+            ++ (if cfg.jellyfin.enable then [ "jellyfin" ] else []);
         };
-
-        # File permissions
-        postRun = ''
-          ${pkgs.acl}/bin/setfacl -m g:server:rx /var/lib/acme/${cfg.domain}
-          ${pkgs.acl}/bin/setfacl -m g:server:r /var/lib/acme/${cfg.domain}/*.pem
-        '';
-
-        # Reload services after renewal
-        reloadServices = [ "nginx" ]
-          ++ (if cfg.navidrome.enable then [ "navidrome" ] else [])
-          ++ (if cfg.git-forge.enable then [ "forgejo" ] else [])
-          ++ (if cfg.jellyfin.enable then [ "jellyfin" ] else []);
       };
 
       # HTTP challenge
