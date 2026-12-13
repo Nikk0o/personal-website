@@ -5,7 +5,7 @@ in
 {
   config =
 	let
-		front = (pkgs.callPackage ./frontend/default.nix { inherit pkgs; });
+		front = (pkgs.callPackage ../frontend/default.nix { inherit pkgs; });
 	in
 	lib.mkIf cfg.http-server.enable {
 
