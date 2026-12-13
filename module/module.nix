@@ -3,7 +3,7 @@ let
   cfg = config.services.lagarto-gay;
   forceStatus   = { name }: cfg.enable && (cfg.enableAll || (builtins.elem name cfg.excludeServices));
   moduleStatus  = { name }: cfg.enable && (cfg.enableAll && !(builtins.elem name cfg.excludeServices));
-  mkIfIsEnabled = { name }: lib.mkIf (forceStatus name) (moduleStatus name);
+  mkIfIsEnabled = { name }: lib.mkIf (forceStatus name) { enable = moduleStatus name; };
   subdDescription = lib.mkEnableOption ''Make this service avalible under subdomain.example.com'';
 in
 {
@@ -106,10 +106,10 @@ in
 
   config = {
     services.lagarto-gay = {
-      git-forge.enable   = mkIfIsEnabled "git-forge";
-      http-server.enable = mkIfIsEnabled "http-server";
-      jellyfin.enable    = mkIfIsEnabled "jellyfin";
-      navidrome.enable   = mkIfIsEnabled "navidrome";
+      git-forge  = mkIfIsEnabled "git-forge";
+      http-serv  = mkIfIsEnabled "http-server";
+      jellyfin   = mkIfIsEnabled "jellyfin";
+      navidromea = mkIfIsEnabled "navidrome";
     };
 
     services.nginx = lib.mkIf cfg.enable {

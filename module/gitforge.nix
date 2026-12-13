@@ -11,7 +11,7 @@ let cfg = config.services.lagarto-gay; in
       settings = {
         server = {
           DOMAIN = "localhost";
-          ROOT_URL = "http://localhost/";
+          ROOT_URL = "http://localhost${cfg.git-forge.path}";
           HTTP_PORT = 3000;
           SSH_PORT = lib.head config.services.openssh.ports;
         };
@@ -21,7 +21,7 @@ let cfg = config.services.lagarto-gay; in
     };
 
     services.nginx.virtualHosts."${cfg.git-forge.subdomain}.${cfg.domain}" = lib.mkIf cfg.git-forge.useSubdomain {
-      proxyPass = "http://localhost:${config.services.forgejo.port}/";
+      proxyPass = "http://localhost${cfg.git-forge.path}";
     };
   };
 }
