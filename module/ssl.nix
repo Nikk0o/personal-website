@@ -35,13 +35,30 @@ let cfg = config.services.lagarto-gay; in
     };
 
     services.nginx = lib.mkIf (cfg.enable && cfg.enableSSL) {
-      enable = true;
       virtualHosts."${cfg.domain}" = {
         forceSSL = true;
         enableACME = true;
-
         useACMEHost = cfg.domain;
+
         locations."./well-known/".root = "/var/lib/acme/acme-challenge/";
+      };
+
+      virtualHosts."${cfg.git-forge.subdomain}.${cfg.domain}" = lib.mkIf cfg.git-forge.useSubdomain {
+        forceSSL = true;
+        enableACME = true;
+        useACMEHost = cfg.domain;
+      };
+
+      virtualHosts."${cfg.jellyfin.subdomain}.${cfg.domain}" = lib.mkIf cfg.jellyfin.useSubdomain {
+        forceSSL = true;
+        enableACME = true;
+        useACMEHost = cfg.domain;
+      };
+
+      virtualHosts."${cfg.navidrome.subdomain}.${cfg.domain}" = lib.mkIf cfg.navidrome.useSubdomain {
+        forceSSL = true;
+        enableACME = true;
+        useACMEHost = cfg.domain;
       };
     };
   };

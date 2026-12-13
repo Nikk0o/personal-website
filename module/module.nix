@@ -112,10 +112,14 @@ in
       navidrome.enable   = mkIfIsEnabled "navidrome";
     };
 
-    services.nginx.birtualHosts."${cfg.domain}" = lib.mkIf cfg.enable {
-      locations."${cfg.git-forge.path}" = lib.mkIf cfg.git-forge.enable { proxyPass = "http://localhost:${config.services.forgejo.port}/"; };
-      locations."${cfg.jellyfin.path}" = lib.mkIf cfg.git-forge.enable { proxyPass = "http://localhost:${config.services.jellyfin.port}/"; };
-      locations."${cfg.navidrome.path}" = lib.mkIf cfg.navidrome.enable { proxyPass = "http://localhost:${config.services.navidrome.port}/"; };
+    services.nginx = lib.mkIf cfg.enable {
+      enable = true;
+
+      virtualHosts."${cfg.domain}" = lib.mkIf cfg.enable {
+        locations."${cfg.git-forge.path}" = lib.mkIf cfg.git-forge.enable { proxyPass = "http://localhost:${config.services.forgejo.port}/"; };
+        locations."${cfg.jellyfin.path}" = lib.mkIf cfg.git-forge.enable { proxyPass = "http://localhost:${config.services.jellyfin.port}/"; };
+        locations."${cfg.navidrome.path}" = lib.mkIf cfg.navidrome.enable { proxyPass = "http://localhost:${config.services.navidrome.port}/"; };
+      };
     };
   };
 }

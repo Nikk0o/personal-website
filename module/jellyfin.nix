@@ -8,5 +8,9 @@ let cfg = config.services.lagarto-gay; in
 
       group = "server";
     };
+
+    services.nginx."${cfg.jellyfin.subdomain}.${cfg.domain}" = lib.mkIf cfg.jellyfin.useSubdomain {
+      proxyPass = "http://localhost:${config.services.jellyfin.port}/";
+    };
   };
 }

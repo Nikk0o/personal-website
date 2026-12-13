@@ -19,5 +19,9 @@ let cfg = config.services.lagarto-gay; in
         service.DISABLE_REGISTRATION = true;
       };
     };
+
+    services.nginx.virtualHosts."${cfg.git-forge.subdomain}.${cfg.domain}" = lib.mkIf cfg.git-forge.useSubdomain {
+      proxyPass = "http://localhost:${config.services.forgejo.port}/";
+    };
   };
 }

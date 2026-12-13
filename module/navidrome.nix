@@ -15,5 +15,9 @@ let cfg = config.services.lagarto-gay; in
       };
     };
     systemd.services.navidrome.serviceConfig.BindReadOnlyPaths = [ "/srv/navidrome/music" ];
+
+    services.nginx."${cfg.navidrome.subdomain}.${cfg.domain}" = lib.mkIf cfg.navidrome.useSubdomain {
+      proxyPass = "http://localhost:${config.services.navidrome.port}/";
+    };
   };
 }
