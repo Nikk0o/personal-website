@@ -9,7 +9,7 @@ let cfg = config.services.lagarto-gay; in
       settings = {
         musicFolder = "/srv/navidrome/music";
         Address = "0.0.0.0";
-        baseUrl = cfg.navidrome.path;
+        baseUrl = "/";
         PID.Album = "musicbrainz_albumid|albumartistid,album,albumversion";
         Plugins.Enable = false;
       };
