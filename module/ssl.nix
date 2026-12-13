@@ -24,7 +24,7 @@ let cfg = config.services.lagarto-gay; in
           reloadServices = [ "nginx" ]
             ++ (if cfg.navidrome.enable then [ "navidrome" ] else [])
             ++ (if cfg.git-forge.enable then [ "forgejo" ] else [])
-            ++ (if cfg.jellyfin.enable then [ "jellyfin" ] else []);
+            ++ (if cfg.jellyfin.enable  then [ "jellyfin" ] else []);
         };
       };
 
@@ -37,7 +37,6 @@ let cfg = config.services.lagarto-gay; in
     services.nginx = lib.mkIf (cfg.enable && cfg.enableSSL) {
       virtualHosts."${cfg.domain}" = {
         forceSSL = true;
-        enableACME = true;
         useACMEHost = cfg.domain;
 
         locations."./well-known/".root = "/var/lib/acme/acme-challenge/";
@@ -45,19 +44,16 @@ let cfg = config.services.lagarto-gay; in
 
       virtualHosts."${cfg.git-forge.subdomain}.${cfg.domain}" = lib.mkIf cfg.git-forge.useSubdomain {
         forceSSL = true;
-        enableACME = true;
         useACMEHost = cfg.domain;
       };
 
       virtualHosts."${cfg.jellyfin.subdomain}.${cfg.domain}" = lib.mkIf cfg.jellyfin.useSubdomain {
         forceSSL = true;
-        enableACME = true;
         useACMEHost = cfg.domain;
       };
 
       virtualHosts."${cfg.navidrome.subdomain}.${cfg.domain}" = lib.mkIf cfg.navidrome.useSubdomain {
         forceSSL = true;
-        enableACME = true;
         useACMEHost = cfg.domain;
       };
     };
