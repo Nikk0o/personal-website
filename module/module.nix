@@ -118,7 +118,7 @@ in
       virtualHosts."${cfg.domain}" = lib.mkIf cfg.enable {
         locations."${cfg.git-forge.path}" = lib.mkIf cfg.git-forge.enable { proxyPass = "http://localhost:${toString config.services.forgejo.settings.server.HTTP_PORT}/"; };
         locations."${cfg.jellyfin.path}" = lib.mkIf cfg.jellyfin.enable { proxyPass = "http://localhost:8096/"; };
-        locations."${cfg.navidrome.path}" = lib.mkIf cfg.navidrome.enable { proxyPass = "http://localhost:${toString config.services.navidrome.settings.Port}/"; };
+        locations."${cfg.navidrome.path}" = lib.mkIf cfg.navidrome.enable { proxyPass = "http://localhost:${toString config.services.navidrome.settings.Port}${cfg.navidrome.path}"; };
       };
     };
   };
