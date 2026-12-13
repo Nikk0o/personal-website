@@ -30,9 +30,9 @@ let cfg = config.services.lagarto-gay; in
       # HTTP challenge
       defaults.webroot = "/var/lib/acme/acme-challenge/";
       certs."${cfg.domain}".group = config.services.nginx.group;
-
-      networking.firewall.allowedTCPPorts = [ 80 443 ];
     };
+
+    networking.firewall.allowedTCPPorts = if (cfg.enable && cfg.enableSSL) then [ 80 443 ] else [ 80 ];
 
     services.nginx = lib.mkIf (cfg.enable && cfg.enableSSL) {
       virtualHosts."${cfg.domain}" = {
