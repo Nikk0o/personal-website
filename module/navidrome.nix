@@ -9,7 +9,7 @@ let cfg = config.services.lagarto-gay; in
       settings = {
         musicFolder = "/srv/navidrome/music";
         Address = "0.0.0.0";
-        baseUrl = "/";
+        baseUrl = cfg.navidrome.path;
         PID.Album = "musicbrainz_albumid|albumartistid,album,albumversion";
         Plugins.Enable = false;
       };
@@ -17,7 +17,7 @@ let cfg = config.services.lagarto-gay; in
     systemd.services.navidrome.serviceConfig.BindReadOnlyPaths = [ "/srv/navidrome/music" ];
 
     services.nginx.virtualHosts."${cfg.navidrome.subdomain}.${cfg.domain}" = lib.mkIf cfg.navidrome.useSubdomain {
-      proxyPass = "http://localhost:${toString config.services.navidrome.settings.Port}/";
+      proxyPass = "http://localhost:${toString config.services.navidrome.settings.Port}${cfg.navidrome.path}";
     };
   };
 }
