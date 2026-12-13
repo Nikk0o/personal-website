@@ -109,7 +109,7 @@ in
       git-forge   = mkIfIsEnabled "git-forge";
       http-server = mkIfIsEnabled "http-server";
       jellyfin    = mkIfIsEnabled "jellyfin";
-      navidromea  = mkIfIsEnabled "navidrome";
+      navidrome   = mkIfIsEnabled "navidrome";
     };
 
     services.nginx = lib.mkIf cfg.enable {
