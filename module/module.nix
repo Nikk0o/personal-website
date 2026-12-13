@@ -1,9 +1,9 @@
 { lib, pkgs, config, ... }:
 let
   cfg = config.services.lagarto-gay;
-  forceStatus   = { name }: cfg.enable && (cfg.enableAll || (builtins.elem name cfg.excludeServices));
-  moduleStatus  = { name }: cfg.enable && (cfg.enableAll && !(builtins.elem name cfg.excludeServices));
-  mkIfIsEnabled = { name }: lib.mkIf (forceStatus name) { enable = moduleStatus name; };
+  forceStatus   = name: cfg.enable && (cfg.enableAll || (builtins.elem name cfg.excludeServices));
+  moduleStatus  = name: cfg.enable && (cfg.enableAll && !(builtins.elem name cfg.excludeServices));
+  mkIfIsEnabled = name: lib.mkIf (forceStatus name) { enable = moduleStatus name; };
   subdDescription = lib.mkEnableOption ''Make this service avalible under subdomain.example.com'';
 in
 {
