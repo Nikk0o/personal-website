@@ -9,11 +9,10 @@ let cfg = config.services.lagarto-gay; in
       certs = {
         "${cfg.domain}" = {
           group = config.services.nginx.group;
-          extraDomainNames = [
-            "${cfg.git-forge.subdomain}.${cfg.domain}"
-            "${cfg.navidrome.subdomain}.${cfg.domain}"
-            "${cfg.jellyfin.subdomain}.${cfg.domain}"
-          ];
+          extraDomainNames = []
+          ++ (if cfg.git-forge.enable && cfg.git-forge.useSubdomain then [ "${cfg.git-forge.subdomain}.${cfg.domain}" ] else [])
+          ++ (if cfg.jellyfin.enable && cfg.jellyfin.useSubdomain then [ "${cfg.jellyfin.subdomain}.${cfg.domain}" ] else [])
+          ++ (if cfg.navidrome.enable && cfg.navidrome.useSubdomain then [ "${cfg.navidrome.subdomain}.${cfg.domain}" ] else []);
         
           # File permissions
           postRun = ''
