@@ -21,7 +21,7 @@ let cfg = config.services.lagarto-gay; in
     };
 
     services.nginx.virtualHosts."${cfg.git-forge.subdomain}.${cfg.domain}" = lib.mkIf cfg.git-forge.useSubdomain {
-      proxyPass = "http://localhost${cfg.git-forge.path}";
+      locations."/".proxyPass = "http://localhost${cfg.git-forge.path}";
     };
   };
 }

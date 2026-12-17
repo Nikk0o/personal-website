@@ -10,7 +10,7 @@ let cfg = config.services.lagarto-gay; in
     };
 
     services.nginx.virtualHosts."${cfg.jellyfin.subdomain}.${cfg.domain}" = lib.mkIf cfg.jellyfin.useSubdomain {
-      proxyPass = "http://localhost:8096/";
+      locations."/".proxyPass = "http://localhost:8096/";
     };
   };
 }
